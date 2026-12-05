@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ábaco — Estrategias Patrimoniales</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="20e72c054b5007e4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#22D39A',
+        'on-success': '#042F24',
+        'success-container': '#0F332B',
+        'on-success-container': '#8CF5D0',
+        'warning': '#F59E0B',
+        'on-warning': '#2B1700',
+        'warning-container': '#33220B',
+        'on-warning-container': '#FDE68A',
+        'light-primary': '#006A53',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D9488',
+        'light-on-primary-container': '#191E1D',
+        'light-secondary': '#B45309',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#0284C7',
+        'light-on-tertiary': '#131313',
+        'light-tertiary-container': '#E0F2FE',
+        'light-on-tertiary-container': '#0C4A6E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F7F6',
+        'light-on-background': '#11181C',
+        'light-surface': '#F4F7F6',
+        'light-surface-dim': '#D8E0DE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF2F0',
+        'light-surface-container': '#E6ECEA',
+        'light-surface-container-high': '#DCE4E1',
+        'light-surface-container-highest': '#D2DBD8',
+        'light-on-surface': '#11181C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#162026',
+        'light-inverse-on-surface': '#F1F5F9',
+        'light-inverse-primary': '#22D39A',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#042F24',
+        'dark-primary-container': '#112E28',
+        'dark-on-primary-container': '#2DD4BF',
+        'dark-secondary': '#F59E0B',
+        'dark-on-secondary': '#2B1700',
+        'dark-secondary-container': '#2A1E0D',
+        'dark-on-secondary-container': '#FDE68A',
+        'dark-tertiary': '#2DD4BF',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#0F2D33',
+        'dark-on-tertiary-container': '#99F6E4',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#3B181A',
+        'dark-on-error-container': '#FCA5A5',
+        'dark-background': '#0B0E14',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#0B0E14',
+        'dark-surface-dim': '#07090D',
+        'dark-surface-bright': '#1E2533',
+        'dark-surface-container-lowest': '#0F131B',
+        'dark-surface-container-low': '#12161F',
+        'dark-surface-container': '#161B26',
+        'dark-surface-container-high': '#1B2230',
+        'dark-surface-container-highest': '#232C3D',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#1E2533',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#262F40',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#0B0E14',
+        'dark-inverse-primary': '#059669',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes floatIn3d {
+      from { opacity: 0.92; transform: translateY(6px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-3d-in { animation: floatIn3d 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .glass-3d-dark {
+      background: linear-gradient(145deg, rgba(30, 37, 51, 0.78), rgba(15, 19, 27, 0.88));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 1.5px 1.5px 1.5px rgba(255, 255, 255, 0.16), inset -1.5px -1.5px 3px rgba(0, 0, 0, 0.65), 0 24px 48px -12px rgba(0, 0, 0, 0.82);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .glass-3d-dark:hover {
+      transform: translateY(-3px);
+      border-color: rgba(45, 212, 191, 0.28);
+      box-shadow: inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.22), inset -1.5px -1.5px 3px rgba(0, 0, 0, 0.65), 0 28px 54px -12px rgba(0, 0, 0, 0.88), 0 0 24px -6px rgba(16, 185, 129, 0.22);
+    }
+    .neu-well-dark {
+      background: radial-gradient(circle at 30% 30%, #161B26, #090C11);
+      box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.85), inset -3px -3px 8px rgba(255, 255, 255, 0.06), 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+    .clay-btn-dark {
+      background: linear-gradient(145deg, #242D3F, #141923);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.22), inset -1px -1px 2px rgba(0, 0, 0, 0.6), 0 8px 18px -4px rgba(0, 0, 0, 0.7);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .clay-btn-dark:hover { transform: translateY(-1.5px); border-color: rgba(45, 212, 191, 0.45); }
+    .nav-glass-dark {
+      background: linear-gradient(180deg, rgba(22, 27, 38, 0.86), rgba(11, 14, 20, 0.94));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.14), 0 18px 36px -8px rgba(0, 0, 0, 0.85);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="relative min-h-screen w-full max-w-6xl mx-auto flex flex-col bg-dark-surface overflow-hidden">
+
+    <!-- Volumetric Studio Lighting Orbs -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-16 -left-16 w-80 h-80 rounded-full bg-dark-primary opacity-15 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-48 right-0 w-72 h-72 rounded-full bg-dark-tertiary opacity-10 blur-3xl"></div>
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 nav-glass-dark px-page-margin md:px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded-xl clay-btn-dark flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="brand3dE" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#99F6E4"></stop><stop offset="100%" stop-color="#10B981"></stop></linearGradient>
+              <filter id="brandGlowE" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#10B981" flood-opacity="0.55"></feDropShadow></filter>
+            </defs>
+            <rect x="3" y="12" width="4" height="9" rx="1.5" fill="url(#brand3dE)" filter="url(#brandGlowE)"></rect>
+            <rect x="10" y="7" width="4" height="14" rx="1.5" fill="url(#brand3dE)" filter="url(#brandGlowE)"></rect>
+            <rect x="17" y="3" width="4" height="18" rx="1.5" fill="url(#brand3dE)" filter="url(#brandGlowE)"></rect>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-dark-on-surface leading-none" data-design-text-token="headline-md">Ábaco</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Inteligencia Financiera · Carolina</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon-dark" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notificaciones" class="inline-flex items-center justify-center w-10 h-10 rounded-full clay-btn-dark text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        </button>
+        <div class="w-10 h-10 rounded-full clay-btn-dark text-dark-tertiary flex items-center justify-center font-label text-label-lg" data-design-text-token="label-lg">
+          CM
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 px-page-margin md:px-gutter-xl pt-gutter-lg pb-8 flex flex-col gap-gutter-xl">
+
+      <!-- Hero: Wealth Strategy Plan -->
+      <section aria-labelledby="plan-title" class="animate-3d-in">
+        <article class="glass-3d-dark rounded-2xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="plan-title" class="font-label text-label-lg text-dark-on-surface-variant" data-design-text-token="label-lg">Plan de crecimiento patrimonial</span>
+              <div class="flex items-center gap-gutter-md flex-wrap">
+                <h1 class="font-display text-display-lg text-dark-on-surface tabular-nums" data-design-text-token="display-lg">$59.400.000</h1>
+                <span class="inline-flex items-center px-3 py-1 rounded-full clay-btn-dark text-dark-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                  +22.1% en 12 meses
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md shrink-0">
+              <div class="neu-well-dark border border-dark-outline-variant rounded-xl px-gutter-lg py-gutter-md flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Aporte mensual</span>
+                <span class="font-mono text-headline-md text-dark-primary tabular-nums" data-design-text-token="headline-md">$2.400.000</span>
+              </div>
+              <div class="neu-well-dark border border-dark-outline-variant rounded-xl px-gutter-lg py-gutter-md flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Impacto extra</span>
+                <span class="font-mono text-headline-md text-dark-tertiary tabular-nums" data-design-text-token="headline-md">+$8.2M/año</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="neu-well-dark border border-dark-primary rounded-xl p-gutter-md flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-xl clay-btn-dark flex items-center justify-center text-dark-primary shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">route</span>
+            </div>
+            <p class="font-body text-body-md text-dark-on-primary-container text-pretty" data-design-text-token="body-md">
+              Distribuimos tu excedente de <strong class="text-dark-on-surface">$2.400.000/mes</strong> en tres frentes: liquidez escalonada, ahorro fiscal y reserva de tranquilidad.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Active Strategies Grid -->
+      <section aria-labelledby="estrategias-list-title" class="flex flex-col gap-gutter-md animate-3d-in" style="animation-delay: 100ms;">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="estrategias-list-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Estrategias recomendadas</h2>
+          <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">3 estrategias</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Strategy 1 -->
+          <article class="h-full glass-3d-dark rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-xl clay-btn-dark text-dark-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">layers</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full clay-btn-dark text-dark-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Activa</span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Escalonar CDT en 3 tramos</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Divide tu inversión en plazos de 90, 180 y 360 días para tener efectivo disponible cada trimestre sin sacrificar rentabilidad.
+                </p>
+              </div>
+
+              <div class="neu-well-dark rounded-xl p-gutter-md border border-dark-outline-variant flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Asignación</span>
+                  <span class="font-mono text-title-md text-dark-on-surface tabular-nums" data-design-text-token="title-md">$1.250.000/mes</span>
+                </div>
+                <span class="font-mono text-title-md text-dark-primary tabular-nums" data-design-text-token="title-md">+11.4% E.A.</span>
+              </div>
+            </div>
+
+            <button type="button" class="toggle-strategy w-full py-2.5 px-4 rounded-xl bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-all duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Pausar estrategia</span>
+            </button>
+          </article>
+
+          <!-- Strategy 2 -->
+          <article class="h-full glass-3d-dark rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-xl clay-btn-dark text-dark-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">savings</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full clay-btn-dark text-dark-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Activa</span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Aporte deducible mensual</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Destina un porcentaje fijo a cuenta AFC o pensión voluntaria para reducir tu base gravable y recuperar impuestos.
+                </p>
+              </div>
+
+              <div class="neu-well-dark rounded-xl p-gutter-md border border-dark-outline-variant flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Asignación</span>
+                  <span class="font-mono text-title-md text-dark-on-surface tabular-nums" data-design-text-token="title-md">$650.000/mes</span>
+                </div>
+                <span class="font-mono text-title-md text-dark-secondary tabular-nums" data-design-text-token="title-md">+4.8% ahorro</span>
+              </div>
+            </div>
+
+            <button type="button" class="toggle-strategy w-full py-2.5 px-4 rounded-xl bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-all duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Pausar estrategia</span>
+            </button>
+          </article>
+
+          <!-- Strategy 3 -->
+          <article class="h-full glass-3d-dark rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="w-11 h-11 rounded-xl clay-btn-dark text-dark-tertiary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full clay-btn-dark text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Meta 70%</span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Blindar reserva a 6 meses</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Completa 1.8 meses adicionales en cuenta remunerada a la vista para cubrir cualquier mes bajo de consultoría.
+                </p>
+              </div>
+
+              <div class="neu-well-dark rounded-xl p-gutter-md border border-dark-outline-variant flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Asignación</span>
+                  <span class="font-mono text-title-md text-dark-on-surface tabular-nums" data-design-text-token="title-md">$500.000/mes</span>
+                </div>
+                <span class="font-mono text-title-md text-dark-tertiary tabular-nums" data-design-text-token="title-md">9.5% E.A.</span>
+              </div>
+            </div>
+
+            <button type="button" class="toggle-strategy w-full py-2.5 px-4 rounded-xl bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:border-dark-primary transition-all duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Activar ahora</span>
+            </button>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation with 3D Rendered Icons -->
+    <nav aria-label="Navegación principal" class="relative z-10 mt-auto pt-4 pb-6 px-page-margin">
+      <div class="max-w-md mx-auto nav-glass-dark rounded-full px-gutter-lg py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+        <a href="../panel-integral-moderno/PanelIntegralModerno.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface transition-all duration-state-change ease-state-change">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true">
+            <defs>
+              <linearGradient id="navActE" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#99F6E4"></stop><stop offset="100%" stop-color="#10B981"></stop></linearGradient>
+              <linearGradient id="navMutE" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E2E8F0"></stop><stop offset="100%" stop-color="#64748B"></stop></linearGradient>
+              <filter id="navGlowE" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#10B981" flood-opacity="0.6"></feDropShadow></filter>
+            </defs>
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="url(#navMutE)" fill-opacity="0.35" stroke="url(#navMutE)" stroke-width="1.4"></rect>
+            <rect x="13" y="3" width="8" height="8" rx="2" fill="url(#navMutE)" fill-opacity="0.35" stroke="url(#navMutE)" stroke-width="1.4"></rect>
+            <rect x="3" y="13" width="8" height="8" rx="2" fill="url(#navMutE)" fill-opacity="0.35" stroke="url(#navMutE)" stroke-width="1.4"></rect>
+            <rect x="13" y="13" width="8" height="8" rx="2" fill="url(#navMutE)" fill-opacity="0.35" stroke="url(#navMutE)" stroke-width="1.4"></rect>
+          </svg>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Resumen</span>
+        </a>
+        <a href="Estrategias.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-full bg-dark-primary-container text-dark-primary transition-all duration-state-change ease-state-change">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 overflow-visible" aria-hidden="true">
+            <path d="M5 17l5-5 4 4 5-7" fill="none" stroke="url(#navActE)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#navGlowE)"></path>
+            <circle cx="5" cy="17" r="2.2" fill="url(#navActE)" filter="url(#navGlowE)"></circle>
+            <circle cx="19" cy="9" r="2.2" fill="url(#navActE)" filter="url(#navGlowE)"></circle>
+          </svg>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Estrategias</span>
+        </a>
+        <a href="../inversiones/Inversiones.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface transition-all duration-state-change ease-state-change">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true">
+            <rect x="4" y="13" width="4" height="7" rx="1.5" fill="url(#navMutE)" fill-opacity="0.45"></rect>
+            <rect x="10" y="9" width="4" height="11" rx="1.5" fill="url(#navMutE)" fill-opacity="0.7"></rect>
+            <rect x="16" y="4" width="4" height="16" rx="1.5" fill="url(#navMutE)"></rect>
+          </svg>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Inversiones</span>
+        </a>
+        <a href="../perfil/Perfil.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface transition-all duration-state-change ease-state-change">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.8" fill="url(#navMutE)" fill-opacity="0.5" stroke="url(#navMutE)" stroke-width="1.5"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0" fill="url(#navMutE)" fill-opacity="0.3" stroke="url(#navMutE)" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Perfil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.toggle-strategy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var span = btn.querySelector('span');
+          var isPrimary = btn.classList.contains('bg-dark-primary');
+          if (isPrimary) {
+            btn.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            btn.classList.add('bg-dark-surface-container', 'border', 'border-dark-outline-variant', 'text-dark-on-surface');
+            if (span) span.textContent = 'Activar ahora';
+          } else {
+            btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+            btn.classList.remove('bg-dark-surface-container', 'border', 'border-dark-outline-variant', 'text-dark-on-surface');
+            if (span) span.textContent = 'Pausar estrategia';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

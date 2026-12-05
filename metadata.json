@@ -1,0 +1,6 @@
+{
+  "name": "Ábaco — Inteligencia Financiera",
+  "description": "Plataforma de inteligencia financiera personal con simulador de escenarios, estrategias patrimoniales, oportunidades de inversión y perfil económico en modo claro y oscuro 3D.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

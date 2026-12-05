@@ -1,0 +1,634 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ábaco — Financial Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="20e72c054b5007e4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#22D39A',
+        'on-success': '#042F24',
+        'success-container': '#0F332B',
+        'on-success-container': '#8CF5D0',
+        'warning': '#F59E0B',
+        'on-warning': '#2B1700',
+        'warning-container': '#33220B',
+        'on-warning-container': '#FDE68A',
+        'light-primary': '#006A53',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D9488',
+        'light-on-primary-container': '#191E1D',
+        'light-secondary': '#B45309',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#78350F',
+        'light-tertiary': '#0284C7',
+        'light-on-tertiary': '#131313',
+        'light-tertiary-container': '#E0F2FE',
+        'light-on-tertiary-container': '#0C4A6E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F7F6',
+        'light-on-background': '#11181C',
+        'light-surface': '#F4F7F6',
+        'light-surface-dim': '#D8E0DE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF2F0',
+        'light-surface-container': '#E6ECEA',
+        'light-surface-container-high': '#DCE4E1',
+        'light-surface-container-highest': '#D2DBD8',
+        'light-on-surface': '#11181C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#162026',
+        'light-inverse-on-surface': '#F1F5F9',
+        'light-inverse-primary': '#22D39A',
+        'dark-primary': '#10B981',
+        'dark-on-primary': '#042F24',
+        'dark-primary-container': '#112E28',
+        'dark-on-primary-container': '#2DD4BF',
+        'dark-secondary': '#F59E0B',
+        'dark-on-secondary': '#2B1700',
+        'dark-secondary-container': '#2A1E0D',
+        'dark-on-secondary-container': '#FDE68A',
+        'dark-tertiary': '#2DD4BF',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#0F2D33',
+        'dark-on-tertiary-container': '#99F6E4',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#3B181A',
+        'dark-on-error-container': '#FCA5A5',
+        'dark-background': '#0B0E14',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#0B0E14',
+        'dark-surface-dim': '#07090D',
+        'dark-surface-bright': '#1E2533',
+        'dark-surface-container-lowest': '#0F131B',
+        'dark-surface-container-low': '#12161F',
+        'dark-surface-container': '#161B26',
+        'dark-surface-container-high': '#1B2230',
+        'dark-surface-container-highest': '#232C3D',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#1E2533',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#262F40',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#0B0E14',
+        'dark-inverse-primary': '#059669',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes floatIn3d {
+      from { opacity: 0.92; transform: translateY(6px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-3d-in { animation: floatIn3d 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .glass-3d-dark {
+      background: linear-gradient(145deg, rgba(30, 37, 51, 0.78), rgba(15, 19, 27, 0.88));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 1.5px 1.5px 1.5px rgba(255, 255, 255, 0.16), inset -1.5px -1.5px 3px rgba(0, 0, 0, 0.65), 0 24px 48px -12px rgba(0, 0, 0, 0.82);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .glass-3d-dark:hover {
+      transform: translateY(-3px);
+      border-color: rgba(45, 212, 191, 0.28);
+      box-shadow: inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.22), inset -1.5px -1.5px 3px rgba(0, 0, 0, 0.65), 0 28px 54px -12px rgba(0, 0, 0, 0.88), 0 0 24px -6px rgba(16, 185, 129, 0.22);
+    }
+    .glass-3d-amber-dark {
+      background: linear-gradient(145deg, rgba(48, 33, 14, 0.82), rgba(18, 22, 31, 0.90));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: inset 1.5px 1.5px 1.5px rgba(253, 230, 138, 0.22), inset -1.5px -1.5px 3px rgba(0, 0, 0, 0.65), 0 20px 42px -12px rgba(0, 0, 0, 0.8), 0 0 28px -6px rgba(245, 158, 11, 0.18);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .glass-3d-amber-dark:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .neu-well-dark {
+      background: radial-gradient(circle at 30% 30%, #161B26, #090C11);
+      box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.85), inset -3px -3px 8px rgba(255, 255, 255, 0.06), 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+    .clay-btn-dark {
+      background: linear-gradient(145deg, #242D3F, #141923);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.22), inset -1px -1px 2px rgba(0, 0, 0, 0.6), 0 8px 18px -4px rgba(0, 0, 0, 0.7);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .clay-btn-dark:hover { transform: translateY(-1.5px); border-color: rgba(45, 212, 191, 0.45); }
+    .clay-primary-dark {
+      background: linear-gradient(145deg, #2DD4BF, #10B981 55%, #059669);
+      box-shadow: inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45), inset -1.5px -1.5px 3px rgba(4, 47, 36, 0.5), 0 10px 22px -6px rgba(16, 185, 129, 0.55);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .clay-primary-dark:hover { transform: translateY(-1.5px); filter: brightness(1.06); }
+    .nav-glass-dark {
+      background: linear-gradient(180deg, rgba(22, 27, 38, 0.86), rgba(11, 14, 20, 0.94));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.14), 0 18px 36px -8px rgba(0, 0, 0, 0.85);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="relative min-h-screen w-full max-w-6xl mx-auto flex flex-col bg-dark-surface overflow-hidden">
+
+    <!-- Volumetric Studio Lighting Orbs -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-16 -left-16 w-80 h-80 rounded-full bg-dark-primary opacity-15 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-40 right-0 w-72 h-72 rounded-full bg-dark-secondary opacity-10 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-24 left-1/3 w-96 h-96 rounded-full bg-dark-tertiary opacity-10 blur-3xl"></div>
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 nav-glass-dark px-page-margin md:px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded-xl clay-btn-dark flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="brand3d" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#99F6E4"></stop>
+                <stop offset="100%" stop-color="#10B981"></stop>
+              </linearGradient>
+              <filter id="brandGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#10B981" flood-opacity="0.55"></feDropShadow>
+              </filter>
+            </defs>
+            <rect x="3" y="12" width="4" height="9" rx="1.5" fill="url(#brand3d)" filter="url(#brandGlow)"></rect>
+            <rect x="10" y="7" width="4" height="14" rx="1.5" fill="url(#brand3d)" filter="url(#brandGlow)"></rect>
+            <rect x="17" y="3" width="4" height="18" rx="1.5" fill="url(#brand3d)" filter="url(#brandGlow)"></rect>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-dark-on-surface leading-none" data-design-text-token="headline-md">Ábaco</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Inteligencia Financiera · Carolina</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon-dark" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notificaciones" class="inline-flex items-center justify-center w-10 h-10 rounded-full clay-btn-dark text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        </button>
+        <div class="w-10 h-10 rounded-full clay-btn-dark text-dark-tertiary flex items-center justify-center font-label text-label-lg" data-design-text-token="label-lg">
+          CM
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 px-page-margin md:px-gutter-xl pt-gutter-lg pb-8 flex flex-col gap-gutter-xl">
+
+      <!-- 1. Pulso Financiero + Alerta Inteligente -->
+      <section aria-labelledby="pulso-title" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch animate-3d-in">
+
+        <!-- Pulso Financiero Card -->
+        <article class="lg:col-span-7 glass-3d-dark rounded-2xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <h1 id="pulso-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Pulso Financiero</h1>
+            <span class="px-3 py-1 rounded-full clay-btn-dark text-dark-tertiary font-label text-label-sm" data-design-text-token="label-sm">Tendencia positiva</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-gutter-xl">
+            <!-- 3D Extruded Torus Ring Gauge -->
+            <div class="relative w-28 h-28 shrink-0 flex items-center justify-center rounded-full neu-well-dark border border-dark-outline-variant">
+              <svg viewBox="0 0 100 100" class="w-24 h-24 -rotate-90 overflow-visible" role="img" aria-label="Salud de liquidez 92%">
+                <defs>
+                  <filter id="ringGlowPanel" x="-40%" y="-40%" width="180%" height="180%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#10B981" flood-opacity="0.65"></feDropShadow>
+                  </filter>
+                  <linearGradient id="ringGradPanel" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#99F6E4"></stop>
+                    <stop offset="40%" stop-color="#2DD4BF"></stop>
+                    <stop offset="100%" stop-color="#047857"></stop>
+                  </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="37" fill="none" stroke="#12161F" stroke-width="14"></circle>
+                <circle cx="50" cy="50" r="37" fill="none" stroke="url(#ringGradPanel)" stroke-width="13" stroke-linecap="round" stroke-dasharray="232.5" stroke-dashoffset="18.6" filter="url(#ringGlowPanel)"></circle>
+                <circle cx="50" cy="50" r="37" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="70 180" stroke-dashoffset="-8"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="font-display text-headline-md text-dark-primary tabular-nums" data-design-text-token="headline-md">92%</span>
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Liquidez</span>
+              </div>
+            </div>
+
+            <div class="flex-1 flex flex-col gap-gutter-sm w-full">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Patrimonio neto actual</span>
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <span class="font-display text-display-lg-mobile text-dark-on-surface tabular-nums" data-design-text-token="display-lg-mobile">$48.650.000</span>
+                  <span class="font-mono text-mono-sm text-dark-primary tabular-nums" data-design-text-token="mono-sm">+4.8% mes</span>
+                </div>
+              </div>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Salud de liquidez óptima (<strong class="text-dark-on-surface">4.2 meses</strong> cubiertos). Tu excedente mensual de <strong class="text-dark-primary">$2.400.000</strong> está listo para invertirse.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Alerta Inteligente Card -->
+        <article class="lg:col-span-5 glass-3d-amber-dark rounded-2xl p-gutter-xl flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <svg viewBox="0 0 28 28" class="w-6 h-6 shrink-0 overflow-visible" aria-hidden="true">
+                <defs>
+                  <linearGradient id="warn3dPanel" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FDE68A"></stop>
+                    <stop offset="50%" stop-color="#F59E0B"></stop>
+                    <stop offset="100%" stop-color="#B45309"></stop>
+                  </linearGradient>
+                  <filter id="warnGlowPanel" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#F59E0B" flood-opacity="0.55"></feDropShadow>
+                  </filter>
+                </defs>
+                <path d="M14 3L26 23H2L14 3Z" fill="url(#warn3dPanel)" stroke="#FEF3C7" stroke-opacity="0.6" stroke-width="1" stroke-linejoin="round" filter="url(#warnGlowPanel)"></path>
+                <rect x="13" y="10" width="2" height="6" rx="1" fill="#2B1700"></rect>
+                <circle cx="14" cy="19" r="1.2" fill="#2B1700"></circle>
+              </svg>
+              <span class="font-title text-title-md text-dark-secondary" data-design-text-token="title-md">Alerta Inteligente</span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-secondary tabular-nums" data-design-text-token="mono-sm">+11.4% E.A.</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md">
+            <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+              Oportunidad coherente detectada: <strong class="text-dark-secondary">CDT Digital Bancoldex</strong> protege tu reserva y suma <strong class="text-dark-on-surface">+$570.000/año</strong>.
+            </p>
+            <svg viewBox="0 0 80 40" class="w-20 h-10 shrink-0 overflow-visible" role="img" aria-label="Tendencia alcista 3D">
+              <defs>
+                <filter id="sparkPanel" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#F59E0B" flood-opacity="0.65"></feDropShadow>
+                </filter>
+                <radialGradient id="sparkDotPanel" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#FFFFFF"></stop>
+                  <stop offset="50%" stop-color="#2DD4BF"></stop>
+                  <stop offset="100%" stop-color="#059669"></stop>
+                </radialGradient>
+              </defs>
+              <path d="M 4 34 L 22 28 L 40 24 L 58 14 L 76 6" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sparkPanel)"></path>
+              <circle cx="76" cy="6" r="4.5" fill="url(#sparkDotPanel)"></circle>
+            </svg>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-secondary-container" data-design-text-token="label-sm">Riesgo bajo · 180 días</span>
+            <a href="../inversiones/Inversiones.html" class="inline-flex items-center justify-center px-4 py-2 rounded-xl clay-btn-dark text-dark-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Detalles</span>
+            </a>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- 2. Ingresos, Gastos y Excedente Invertible -->
+      <section aria-labelledby="flujo-title" class="glass-3d-dark rounded-2xl p-gutter-lg flex flex-col gap-gutter-md animate-3d-in" style="animation-delay: 80ms;">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="flujo-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Ingresos, gastos y excedente</h2>
+            <span class="px-2.5 py-0.5 rounded-full clay-btn-dark text-dark-tertiary font-label text-label-sm" data-design-text-token="label-sm">28.4% libre</span>
+          </div>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Promedio últimos 3 meses</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="neu-well-dark rounded-xl p-gutter-md border border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Ingresos</span>
+              <span class="font-mono text-title-lg text-dark-on-surface tabular-nums" data-design-text-token="title-lg">$8.450.000</span>
+            </div>
+            <div class="w-9 h-9 rounded-full clay-btn-dark flex items-center justify-center text-dark-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_downward</span>
+            </div>
+          </div>
+
+          <div class="neu-well-dark rounded-xl p-gutter-md border border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Gastos totales</span>
+              <span class="font-mono text-title-lg text-dark-on-surface tabular-nums" data-design-text-token="title-lg">$6.050.000</span>
+            </div>
+            <div class="w-9 h-9 rounded-full clay-btn-dark flex items-center justify-center text-dark-secondary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+            </div>
+          </div>
+
+          <div class="neu-well-dark rounded-xl p-gutter-md border border-dark-primary flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-dark-on-primary-container" data-design-text-token="label-sm">Excedente invertible</span>
+              <span class="font-mono text-title-lg text-dark-primary tabular-nums" data-design-text-token="title-lg">$2.400.000</span>
+            </div>
+            <div class="w-9 h-9 rounded-full clay-btn-dark flex items-center justify-center text-dark-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">savings</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full neu-well-dark overflow-hidden flex p-0.5" role="img" aria-label="71.6% gastos y 28.4% excedente invertible">
+          <div class="bg-dark-secondary h-full rounded-l-full transition-all duration-500" style="width: 71.6%;"></div>
+          <div class="bg-dark-primary h-full rounded-r-full transition-all duration-500" style="width: 28.4%;"></div>
+        </div>
+      </section>
+
+      <!-- 3. Simulador de Escenarios y Oportunidades -->
+      <section aria-labelledby="simulador-title" class="glass-3d-dark rounded-2xl p-gutter-xl flex flex-col gap-gutter-lg animate-3d-in" style="animation-delay: 160ms;">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Simulador de Escenarios</span>
+            <h2 id="simulador-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Proyección de Flujo e Inversión 12M</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span id="capital-display" class="font-mono text-headline-md text-dark-primary tabular-nums" data-design-text-token="headline-md">$5.000.000</span>
+            <button type="button" data-preset="2000000" class="preset-btn px-3 py-1 rounded-full border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-mono text-mono-sm transition-all duration-state-change ease-state-change">$2M</button>
+            <button type="button" data-preset="5000000" class="preset-btn px-3 py-1 rounded-full border border-dark-primary bg-dark-primary text-dark-on-primary font-mono text-mono-sm transition-all duration-state-change ease-state-change">$5M</button>
+            <button type="button" data-preset="10000000" class="preset-btn px-3 py-1 rounded-full border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-mono text-mono-sm transition-all duration-state-change ease-state-change">$10M</button>
+          </div>
+        </div>
+
+        <input id="capital-slider" type="range" aria-label="Monto a proyectar" min="1000000" max="20000000" step="500000" value="5000000" class="w-full h-1.5 rounded-full accent-dark-primary cursor-pointer">
+
+        <!-- Isometric 3D Extruded Bar Chart + Volumetric Glowing Dual Curves -->
+        <div class="w-full neu-well-dark rounded-xl p-gutter-md border border-dark-outline-variant">
+          <svg viewBox="0 0 600 116" class="w-full h-28 overflow-visible" role="img" aria-label="Proyección de flujo 3D isométrica a 12 meses">
+            <defs>
+              <linearGradient id="isoFrontP" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.45"></stop>
+                <stop offset="100%" stop-color="#0F2D33" stop-opacity="0.2"></stop>
+              </linearGradient>
+              <linearGradient id="isoSideP" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0D9488" stop-opacity="0.3"></stop>
+                <stop offset="100%" stop-color="#042F2E" stop-opacity="0.15"></stop>
+              </linearGradient>
+              <linearGradient id="isoActiveP" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.95"></stop>
+                <stop offset="100%" stop-color="#059669" stop-opacity="0.72"></stop>
+              </linearGradient>
+              <filter id="glowLineP" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#2DD4BF" flood-opacity="0.7"></feDropShadow>
+              </filter>
+              <filter id="glowBarP" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="0" stdDeviation="4.5" flood-color="#10B981" flood-opacity="0.75"></feDropShadow>
+              </filter>
+              <radialGradient id="nodeP" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFFFFF"></stop>
+                <stop offset="45%" stop-color="#2DD4BF"></stop>
+                <stop offset="100%" stop-color="#047857"></stop>
+              </radialGradient>
+            </defs>
+            <!-- Isometric Extruded Bars -->
+            <g><rect x="20" y="76" width="18" height="30" fill="url(#isoFrontP)"></rect><polygon points="38,76 44,72 44,102 38,106" fill="url(#isoSideP)"></polygon><polygon points="20,76 26,72 44,72 38,76" fill="#99F6E4" fill-opacity="0.45"></polygon></g>
+            <g><rect x="70" y="70" width="18" height="36" fill="url(#isoFrontP)"></rect><polygon points="88,70 94,66 94,102 88,106" fill="url(#isoSideP)"></polygon><polygon points="70,70 76,66 94,66 88,70" fill="#99F6E4" fill-opacity="0.45"></polygon></g>
+            <g><rect x="120" y="66" width="18" height="40" fill="url(#isoFrontP)"></rect><polygon points="138,66 144,62 144,102 138,106" fill="url(#isoSideP)"></polygon><polygon points="120,66 126,62 144,62 138,66" fill="#99F6E4" fill-opacity="0.45"></polygon></g>
+            <g><rect x="170" y="58" width="18" height="48" fill="url(#isoFrontP)"></rect><polygon points="188,58 194,54 194,102 188,106" fill="url(#isoSideP)"></polygon><polygon points="170,58 176,54 194,54 188,58" fill="#99F6E4" fill-opacity="0.45"></polygon></g>
+            <g><rect x="220" y="52" width="18" height="54" fill="url(#isoFrontP)"></rect><polygon points="238,52 244,48 244,102 238,106" fill="url(#isoSideP)"></polygon><polygon points="220,52 226,48 244,48 238,52" fill="#99F6E4" fill-opacity="0.45"></polygon></g>
+            <g><rect x="270" y="46" width="18" height="60" fill="url(#isoFrontP)"></rect><polygon points="288,46 294,42 294,102 288,106" fill="url(#isoSideP)"></polygon><polygon points="270,46 276,42 294,42 288,46" fill="#99F6E4" fill-opacity="0.45"></polygon></g>
+            <g><rect x="320" y="40" width="18" height="66" fill="url(#isoFrontP)"></rect><polygon points="338,40 344,36 344,102 338,106" fill="url(#isoSideP)"></polygon><polygon points="320,40 326,36 344,36 338,40" fill="#99F6E4" fill-opacity="0.45"></polygon></g>
+            <g><rect x="370" y="34" width="18" height="72" fill="url(#isoFrontP)"></rect><polygon points="388,34 394,30 394,102 388,106" fill="url(#isoSideP)"></polygon><polygon points="370,34 376,30 394,30 388,34" fill="#99F6E4" fill-opacity="0.45"></polygon></g>
+            <g><rect x="420" y="30" width="18" height="76" fill="url(#isoFrontP)"></rect><polygon points="438,30 444,26 444,102 438,106" fill="url(#isoSideP)"></polygon><polygon points="420,30 426,26 444,26 438,30" fill="#99F6E4" fill-opacity="0.45"></polygon></g>
+            <g><rect x="470" y="24" width="18" height="82" fill="url(#isoFrontP)"></rect><polygon points="488,24 494,20 494,102 488,106" fill="url(#isoSideP)"></polygon><polygon points="470,24 476,20 494,20 488,24" fill="#99F6E4" fill-opacity="0.45"></polygon></g>
+            <g><rect x="520" y="18" width="18" height="88" fill="url(#isoFrontP)"></rect><polygon points="538,18 544,14 544,102 538,106" fill="url(#isoSideP)"></polygon><polygon points="520,18 526,14 544,14 538,18" fill="#99F6E4" fill-opacity="0.45"></polygon></g>
+            <g filter="url(#glowBarP)"><rect x="570" y="12" width="18" height="94" fill="url(#isoActiveP)"></rect><polygon points="588,12 594,8 594,102 588,106" fill="#047857"></polygon><polygon points="570,12 576,8 594,8 588,12" fill="#FFFFFF" fill-opacity="0.8"></polygon></g>
+            <!-- Projection Lines + 3D Spheres -->
+            <path d="M 31 70 L 81 64 L 131 58 L 181 50 L 231 44 L 281 38 L 331 32 L 381 26 L 431 22 L 481 16 L 531 10 L 581 6" fill="none" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round" filter="url(#glowLineP)"></path>
+            <path d="M 31 78 L 81 72 L 131 68 L 181 62 L 231 56 L 281 50 L 331 44 L 381 38 L 431 32 L 481 26 L 531 20 L 581 14" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"></path>
+            <circle cx="31" cy="70" r="4" fill="url(#nodeP)"></circle>
+            <circle cx="181" cy="50" r="4" fill="url(#nodeP)"></circle>
+            <circle cx="331" cy="32" r="4" fill="url(#nodeP)"></circle>
+            <circle cx="481" cy="16" r="4" fill="url(#nodeP)"></circle>
+            <circle cx="581" cy="6" r="5.5" fill="url(#nodeP)"></circle>
+          </svg>
+        </div>
+
+        <!-- 3 Opportunity Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-annual-rate="0.114" class="opportunity-card h-full glass-3d-dark rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">CDT Digital Bancoldex</h3>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">180 días · Riesgo bajo</span>
+                </div>
+                <span class="font-mono text-mono-sm text-dark-primary tabular-nums" data-design-text-token="mono-sm">11.4% E.A.</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-gutter-xs">
+                <span class="projected-gain font-display text-headline-lg-mobile text-dark-primary tabular-nums" data-design-text-token="headline-lg-mobile">+$570.000</span>
+                <span class="monthly-gain font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+$47.500/mes</span>
+              </div>
+            </div>
+            <button type="button" class="w-full py-2.5 px-4 rounded-xl clay-primary-dark text-dark-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Invertir</span>
+            </button>
+          </article>
+
+          <article data-annual-rate="0.124" class="opportunity-card h-full glass-3d-dark rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Fondo Renta Fija Corp.</h3>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Liquidez 30d · Riesgo bajo</span>
+                </div>
+                <span class="font-mono text-mono-sm text-dark-primary tabular-nums" data-design-text-token="mono-sm">12.4% E.A.</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-gutter-xs">
+                <span class="projected-gain font-display text-headline-lg-mobile text-dark-primary tabular-nums" data-design-text-token="headline-lg-mobile">+$620.000</span>
+                <span class="monthly-gain font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+$51.667/mes</span>
+              </div>
+            </div>
+            <button type="button" class="w-full py-2.5 px-4 rounded-xl clay-primary-dark text-dark-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Invertir</span>
+            </button>
+          </article>
+
+          <article data-annual-rate="0.188" class="opportunity-card h-full glass-3d-dark rounded-2xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Micro-franquicia Café</h3>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Negocio · Riesgo moderado</span>
+                </div>
+                <span class="font-mono text-mono-sm text-dark-secondary tabular-nums" data-design-text-token="mono-sm">18.8% est.</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-gutter-xs">
+                <span class="projected-gain font-display text-headline-lg-mobile text-dark-secondary tabular-nums" data-design-text-token="headline-lg-mobile">+$940.000</span>
+                <span class="monthly-gain font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+$78.333/mes</span>
+              </div>
+            </div>
+            <button type="button" class="w-full py-2.5 px-4 rounded-xl clay-btn-dark text-dark-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Evaluar</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation with 3D Rendered Icons -->
+    <nav aria-label="Navegación principal" class="relative z-10 mt-auto pt-4 pb-6 px-page-margin">
+      <div class="max-w-md mx-auto nav-glass-dark rounded-full px-gutter-lg py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+        <a href="PanelIntegralModerno.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-full bg-dark-primary-container text-dark-primary transition-all duration-state-change ease-state-change">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="navActP" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#99F6E4"></stop><stop offset="100%" stop-color="#10B981"></stop></linearGradient>
+              <linearGradient id="navMutP" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E2E8F0"></stop><stop offset="100%" stop-color="#64748B"></stop></linearGradient>
+              <filter id="navGlowP" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#10B981" flood-opacity="0.6"></feDropShadow></filter>
+            </defs>
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="url(#navActP)" filter="url(#navGlowP)"></rect>
+            <rect x="13" y="3" width="8" height="8" rx="2" fill="url(#navActP)" fill-opacity="0.7"></rect>
+            <rect x="3" y="13" width="8" height="8" rx="2" fill="url(#navActP)" fill-opacity="0.7"></rect>
+            <rect x="13" y="13" width="8" height="8" rx="2" fill="url(#navActP)" filter="url(#navGlowP)"></rect>
+          </svg>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Resumen</span>
+        </a>
+        <a href="../estrategias/Estrategias.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface transition-all duration-state-change ease-state-change">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true">
+            <path d="M5 17l5-5 4 4 5-7" fill="none" stroke="url(#navMutP)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="5" cy="17" r="2" fill="url(#navMutP)"></circle>
+            <circle cx="19" cy="9" r="2" fill="url(#navMutP)"></circle>
+          </svg>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Estrategias</span>
+        </a>
+        <a href="../inversiones/Inversiones.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface transition-all duration-state-change ease-state-change">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true">
+            <rect x="4" y="13" width="4" height="7" rx="1.5" fill="url(#navMutP)" fill-opacity="0.45"></rect>
+            <rect x="10" y="9" width="4" height="11" rx="1.5" fill="url(#navMutP)" fill-opacity="0.7"></rect>
+            <rect x="16" y="4" width="4" height="16" rx="1.5" fill="url(#navMutP)"></rect>
+          </svg>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Inversiones</span>
+        </a>
+        <a href="../perfil/Perfil.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface transition-all duration-state-change ease-state-change">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.8" fill="url(#navMutP)" fill-opacity="0.5" stroke="url(#navMutP)" stroke-width="1.5"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0" fill="url(#navMutP)" fill-opacity="0.3" stroke="url(#navMutP)" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Perfil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var slider = document.getElementById('capital-slider');
+      var display = document.getElementById('capital-display');
+      var presetBtns = document.querySelectorAll('.preset-btn');
+      var cards = document.querySelectorAll('.opportunity-card');
+
+      function formatCurrency(val) {
+        return '$' + Number(val).toLocaleString('es-CO');
+      }
+
+      function updateProjections(amount) {
+        display.textContent = formatCurrency(amount);
+        cards.forEach(function (card) {
+          var rate = parseFloat(card.getAttribute('data-annual-rate') || '0');
+          var annualGain = Math.round(amount * rate);
+          var monthlyGain = Math.round(annualGain / 12);
+          var gainEl = card.querySelector('.projected-gain');
+          var monthlyEl = card.querySelector('.monthly-gain');
+          if (gainEl) gainEl.textContent = '+' + formatCurrency(annualGain);
+          if (monthlyEl) monthlyEl.textContent = '+' + formatCurrency(monthlyGain) + '/mes';
+        });
+        presetBtns.forEach(function (btn) {
+          var active = Number(btn.getAttribute('data-preset')) === Number(amount);
+          btn.classList.toggle('bg-dark-primary', active);
+          btn.classList.toggle('text-dark-on-primary', active);
+          btn.classList.toggle('border-dark-primary', active);
+          btn.classList.toggle('bg-dark-surface-container', !active);
+          btn.classList.toggle('text-dark-on-surface', !active);
+          btn.classList.toggle('border-dark-outline-variant', !active);
+        });
+      }
+
+      if (slider) {
+        slider.addEventListener('input', function (e) { updateProjections(e.target.value); });
+      }
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-preset');
+          if (slider) slider.value = val;
+          updateProjections(val);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

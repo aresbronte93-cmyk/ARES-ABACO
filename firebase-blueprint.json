@@ -1,0 +1,460 @@
+{
+  "entities": {
+    "PublicFinancialOverview": {
+      "title": "PublicFinancialOverview",
+      "description": "Publicly visible economic structure, salary income, expenses, liquidity metrics, and risk profile managed by administrators.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Public display name for the financial profile."
+        },
+        "initials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4,
+          "pattern": "^[A-Z0-9]{1,4}$",
+          "description": "Avatar initials."
+        },
+        "roleTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Professional subtitle shown on the profile card."
+        },
+        "monthlyIncome": {
+          "type": "number",
+          "description": "Average monthly salary/income in COP."
+        },
+        "fixedExpenses": {
+          "type": "number",
+          "description": "Essential monthly fixed expenses in COP."
+        },
+        "variableExpenses": {
+          "type": "number",
+          "description": "Monthly variable expenses in COP."
+        },
+        "netWorth": {
+          "type": "number",
+          "description": "Current net worth in COP."
+        },
+        "monthlyGrowthPct": {
+          "type": "number",
+          "description": "Monthly net worth growth percentage."
+        },
+        "liquidityHealthPct": {
+          "type": "number",
+          "description": "Liquidity health percentage (0-100)."
+        },
+        "coveredMonths": {
+          "type": "number",
+          "description": "Months of expenses currently covered by liquid reserve."
+        },
+        "targetMonths": {
+          "type": "number",
+          "description": "Target liquid reserve coverage in months."
+        },
+        "riskProfile": {
+          "type": "string",
+          "enum": ["Conservador", "Equilibrado", "Dinámico"],
+          "description": "Assigned risk tolerance profile."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether this overview is published to the public web page."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "displayName",
+        "initials",
+        "roleTitle",
+        "monthlyIncome",
+        "fixedExpenses",
+        "variableExpenses",
+        "netWorth",
+        "monthlyGrowthPct",
+        "liquidityHealthPct",
+        "coveredMonths",
+        "targetMonths",
+        "riskProfile",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InvestmentOpportunity": {
+      "title": "InvestmentOpportunity",
+      "description": "Investment product or business opportunity displayed on the public portal and managed by admins.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Investment title."
+        },
+        "subtitlePanel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Short subtitle shown on the Resumen view."
+        },
+        "subtitleInv": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Detailed subtitle shown on the Inversiones view."
+        },
+        "riskLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Human-readable risk badge label."
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["bajo", "moderado", "alto"],
+          "description": "Risk classification tier."
+        },
+        "annualRate": {
+          "type": "number",
+          "description": "Annual effective yield as decimal (e.g. 0.114 for 11.4%)."
+        },
+        "rateDisplayPanel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30,
+          "description": "Formatted rate shown in Resumen cards."
+        },
+        "rateDisplayInv": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30,
+          "description": "Formatted rate shown in Inversiones table."
+        },
+        "rateMetricLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Label for annual yield row."
+        },
+        "historyLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Label for historical performance row."
+        },
+        "historyValue": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "12-month historical range string."
+        },
+        "coherenceLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Label for coherence/cap row."
+        },
+        "coherenceValue": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Coherence summary value."
+        },
+        "ctaPanel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "CTA button label in Resumen."
+        },
+        "ctaInv": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "CTA button label in Inversiones."
+        },
+        "accentTone": {
+          "type": "string",
+          "enum": ["primary", "secondary"],
+          "description": "Visual accent tone for the card."
+        },
+        "termDays": {
+          "type": "number",
+          "description": "Suggested term or liquidity window in days."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500,
+          "description": "Detailed description shown in the investment simulator modal."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display order index."
+        },
+        "isFeaturedAlert": {
+          "type": "boolean",
+          "description": "Whether this opportunity appears in the smart alert spotlight."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether this investment is published to the public site."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "subtitlePanel",
+        "subtitleInv",
+        "riskLabel",
+        "riskLevel",
+        "annualRate",
+        "rateDisplayPanel",
+        "rateDisplayInv",
+        "rateMetricLabel",
+        "historyLabel",
+        "historyValue",
+        "coherenceLabel",
+        "coherenceValue",
+        "ctaPanel",
+        "ctaInv",
+        "accentTone",
+        "termDays",
+        "description",
+        "sortOrder",
+        "isFeaturedAlert",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WealthStrategy": {
+      "title": "WealthStrategy",
+      "description": "Wealth growth strategy managed by admins and displayed on the public Estrategias view.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 320
+        },
+        "icon": {
+          "type": "string",
+          "enum": ["layers", "savings", "shield"]
+        },
+        "iconTone": {
+          "type": "string",
+          "enum": ["primary", "secondary", "tertiary"]
+        },
+        "allocationMonthly": {
+          "type": "number"
+        },
+        "yieldLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "inactiveBadge": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "annualImpact": {
+          "type": "number"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "icon",
+        "iconTone",
+        "allocationMonthly",
+        "yieldLabel",
+        "active",
+        "inactiveBadge",
+        "annualImpact",
+        "sortOrder",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClientUserProfile": {
+      "title": "ClientUserProfile",
+      "description": "Authenticated client profile linked to a Google email, including full name, birth date, and wealth tracking metrics.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Verified Google email address."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Client full name."
+        },
+        "birthDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Birth date in YYYY-MM-DD format."
+        },
+        "initialNetWorth": {
+          "type": "number",
+          "description": "Initial recorded net worth in COP when onboarding."
+        },
+        "previousNetWorth": {
+          "type": "number",
+          "description": "Previous net worth snapshot in COP prior to the latest update."
+        },
+        "currentNetWorth": {
+          "type": "number",
+          "description": "Latest net worth in COP."
+        },
+        "monthlyIncome": {
+          "type": "number",
+          "description": "Client monthly income in COP."
+        },
+        "fixedExpenses": {
+          "type": "number",
+          "description": "Client fixed monthly expenses in COP."
+        },
+        "variableExpenses": {
+          "type": "number",
+          "description": "Client variable monthly expenses in COP."
+        },
+        "riskProfile": {
+          "type": "string",
+          "enum": ["Conservador", "Equilibrado", "Dinámico"],
+          "description": "Client selected risk tolerance profile."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "fullName",
+        "birthDate",
+        "initialNetWorth",
+        "previousNetWorth",
+        "currentNetWorth",
+        "monthlyIncome",
+        "fixedExpenses",
+        "variableExpenses",
+        "riskProfile",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["role", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/public_config/{configId}": {
+      "schema": { "$ref": "#/entities/PublicFinancialOverview" },
+      "description": "Stores the published public salary, expenses, liquidity, and profile configuration."
+    },
+    "/investments/{investmentId}": {
+      "schema": { "$ref": "#/entities/InvestmentOpportunity" },
+      "description": "Stores investment products and their rates, terms, and metadata shown publicly."
+    },
+    "/strategies/{strategyId}": {
+      "schema": { "$ref": "#/entities/WealthStrategy" },
+      "description": "Stores recommended wealth strategies displayed on the Estrategias view."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/ClientUserProfile" },
+      "description": "Stores private Google-linked client profiles with birthDate and wealth tracking history."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Stores authorized administrator UIDs for RBAC enforcement."
+    }
+  }
+}

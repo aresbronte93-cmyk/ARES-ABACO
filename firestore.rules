@@ -1,0 +1,345 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'aresbronte93@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isNonEmptyString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isNonNegativeNumber(val) {
+      return (val is int || val is float) && val >= 0;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidPublicOverview(data) {
+      return data.keys().hasAll([
+          'displayName', 'initials', 'roleTitle', 'monthlyIncome',
+          'fixedExpenses', 'variableExpenses', 'netWorth',
+          'monthlyGrowthPct', 'liquidityHealthPct', 'coveredMonths',
+          'targetMonths', 'riskProfile', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'displayName', 'initials', 'roleTitle', 'monthlyIncome',
+          'fixedExpenses', 'variableExpenses', 'netWorth',
+          'monthlyGrowthPct', 'liquidityHealthPct', 'coveredMonths',
+          'targetMonths', 'riskProfile', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && isNonEmptyString(data.displayName, 2, 80)
+        && isNonEmptyString(data.initials, 1, 4)
+        && data.initials.matches('^[A-Z0-9]{1,4}$')
+        && isNonEmptyString(data.roleTitle, 2, 120)
+        && isNonNegativeNumber(data.monthlyIncome)
+        && data.monthlyIncome <= 10000000000
+        && isNonNegativeNumber(data.fixedExpenses)
+        && data.fixedExpenses <= 10000000000
+        && isNonNegativeNumber(data.variableExpenses)
+        && data.variableExpenses <= 10000000000
+        && isNonNegativeNumber(data.netWorth)
+        && data.netWorth <= 100000000000
+        && (data.monthlyGrowthPct is int || data.monthlyGrowthPct is float)
+        && data.monthlyGrowthPct >= -100 && data.monthlyGrowthPct <= 1000
+        && isNonNegativeNumber(data.liquidityHealthPct)
+        && data.liquidityHealthPct <= 100
+        && isNonNegativeNumber(data.coveredMonths)
+        && data.coveredMonths <= 240
+        && isNonNegativeNumber(data.targetMonths)
+        && data.targetMonths >= 1 && data.targetMonths <= 120
+        && data.riskProfile in ['Conservador', 'Equilibrado', 'Dinámico']
+        && data.isPublic is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInvestment(data) {
+      return data.keys().hasAll([
+          'name', 'subtitlePanel', 'subtitleInv', 'riskLabel', 'riskLevel',
+          'annualRate', 'rateDisplayPanel', 'rateDisplayInv', 'rateMetricLabel',
+          'historyLabel', 'historyValue', 'coherenceLabel', 'coherenceValue',
+          'ctaPanel', 'ctaInv', 'accentTone', 'termDays', 'description',
+          'sortOrder', 'isFeaturedAlert', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'subtitlePanel', 'subtitleInv', 'riskLabel', 'riskLevel',
+          'annualRate', 'rateDisplayPanel', 'rateDisplayInv', 'rateMetricLabel',
+          'historyLabel', 'historyValue', 'coherenceLabel', 'coherenceValue',
+          'ctaPanel', 'ctaInv', 'accentTone', 'termDays', 'description',
+          'sortOrder', 'isFeaturedAlert', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && isNonEmptyString(data.name, 2, 80)
+        && isNonEmptyString(data.subtitlePanel, 2, 80)
+        && isNonEmptyString(data.subtitleInv, 2, 80)
+        && isNonEmptyString(data.riskLabel, 2, 40)
+        && data.riskLevel in ['bajo', 'moderado', 'alto']
+        && isNonNegativeNumber(data.annualRate)
+        && data.annualRate <= 2
+        && isNonEmptyString(data.rateDisplayPanel, 2, 30)
+        && isNonEmptyString(data.rateDisplayInv, 2, 30)
+        && isNonEmptyString(data.rateMetricLabel, 2, 50)
+        && isNonEmptyString(data.historyLabel, 2, 50)
+        && isNonEmptyString(data.historyValue, 2, 50)
+        && isNonEmptyString(data.coherenceLabel, 2, 50)
+        && isNonEmptyString(data.coherenceValue, 2, 60)
+        && isNonEmptyString(data.ctaPanel, 2, 40)
+        && isNonEmptyString(data.ctaInv, 2, 40)
+        && data.accentTone in ['primary', 'secondary']
+        && isNonNegativeNumber(data.termDays)
+        && data.termDays <= 3650
+        && isNonEmptyString(data.description, 5, 500)
+        && isNonNegativeNumber(data.sortOrder)
+        && data.sortOrder <= 1000
+        && data.isFeaturedAlert is bool
+        && data.isPublic is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStrategy(data) {
+      return data.keys().hasAll([
+          'title', 'description', 'icon', 'iconTone', 'allocationMonthly',
+          'yieldLabel', 'active', 'inactiveBadge', 'annualImpact',
+          'sortOrder', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'description', 'icon', 'iconTone', 'allocationMonthly',
+          'yieldLabel', 'active', 'inactiveBadge', 'annualImpact',
+          'sortOrder', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && isNonEmptyString(data.title, 2, 80)
+        && isNonEmptyString(data.description, 5, 320)
+        && data.icon in ['layers', 'savings', 'shield']
+        && data.iconTone in ['primary', 'secondary', 'tertiary']
+        && isNonNegativeNumber(data.allocationMonthly)
+        && data.allocationMonthly <= 10000000000
+        && isNonEmptyString(data.yieldLabel, 2, 40)
+        && data.active is bool
+        && isNonEmptyString(data.inactiveBadge, 2, 40)
+        && isNonNegativeNumber(data.annualImpact)
+        && data.annualImpact <= 10000000000
+        && isNonNegativeNumber(data.sortOrder)
+        && data.sortOrder <= 1000
+        && data.isPublic is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClientUser(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'email', 'fullName', 'birthDate',
+          'initialNetWorth', 'previousNetWorth', 'currentNetWorth',
+          'monthlyIncome', 'fixedExpenses', 'variableExpenses',
+          'riskProfile', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'email', 'fullName', 'birthDate',
+          'initialNetWorth', 'previousNetWorth', 'currentNetWorth',
+          'monthlyIncome', 'fixedExpenses', 'variableExpenses',
+          'riskProfile', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && isNonEmptyString(data.email, 3, 160)
+        && isNonEmptyString(data.fullName, 2, 80)
+        && isNonEmptyString(data.birthDate, 10, 10)
+        && data.birthDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && isNonNegativeNumber(data.initialNetWorth)
+        && data.initialNetWorth <= 100000000000
+        && isNonNegativeNumber(data.previousNetWorth)
+        && data.previousNetWorth <= 100000000000
+        && isNonNegativeNumber(data.currentNetWorth)
+        && data.currentNetWorth <= 100000000000
+        && isNonNegativeNumber(data.monthlyIncome)
+        && data.monthlyIncome <= 10000000000
+        && isNonNegativeNumber(data.fixedExpenses)
+        && data.fixedExpenses <= 10000000000
+        && isNonNegativeNumber(data.variableExpenses)
+        && data.variableExpenses <= 10000000000
+        && data.riskProfile in ['Conservador', 'Equilibrado', 'Dinámico']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['role', 'note', 'createdAt', 'updatedAt'])
+        && data.role == 'admin'
+        && (!('note' in data) || isNonEmptyString(data.note, 1, 120))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Public Financial Overview (salary, expenses, liquidity, risk profile)
+    match /public_config/{configId} {
+      allow get: if isValidId(configId) && (resource == null || existing().isPublic == true || isAdmin());
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(configId)
+        && isValidPublicOverview(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(configId)
+        && isValidPublicOverview(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'initials', 'roleTitle', 'monthlyIncome',
+          'fixedExpenses', 'variableExpenses', 'netWorth',
+          'monthlyGrowthPct', 'liquidityHealthPct', 'coveredMonths',
+          'targetMonths', 'riskProfile', 'isPublic', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(configId) && isAdmin();
+    }
+
+    // Investment Opportunities Catalog
+    match /investments/{investmentId} {
+      allow get: if isValidId(investmentId) && (resource == null || existing().isPublic == true || isAdmin());
+      allow list: if existing().isPublic == true || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(investmentId)
+        && isValidInvestment(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(investmentId)
+        && isValidInvestment(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'subtitlePanel', 'subtitleInv', 'riskLabel', 'riskLevel',
+          'annualRate', 'rateDisplayPanel', 'rateDisplayInv', 'rateMetricLabel',
+          'historyLabel', 'historyValue', 'coherenceLabel', 'coherenceValue',
+          'ctaPanel', 'ctaInv', 'accentTone', 'termDays', 'description',
+          'sortOrder', 'isFeaturedAlert', 'isPublic', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(investmentId) && isAdmin();
+    }
+
+    // Wealth Strategies Catalog
+    match /strategies/{strategyId} {
+      allow get: if isValidId(strategyId) && (resource == null || existing().isPublic == true || isAdmin());
+      allow list: if existing().isPublic == true || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(strategyId)
+        && isValidStrategy(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(strategyId)
+        && isValidStrategy(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'description', 'icon', 'iconTone', 'allocationMonthly',
+          'yieldLabel', 'active', 'inactiveBadge', 'annualImpact',
+          'sortOrder', 'isPublic', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(strategyId) && isAdmin();
+    }
+
+    // Client User Profiles (Google-linked PII + Wealth Tracking)
+    match /users/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isVerifiedUser() && (existing().uid == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidClientUser(incoming(), userId)
+        && incoming().uid == request.auth.uid
+        && incoming().email == request.auth.token.email
+        && incoming().initialNetWorth == incoming().currentNetWorth
+        && incoming().previousNetWorth == incoming().currentNetWorth
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isOwner(userId);
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidClientUser(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isOwner(userId)
+            && incoming().initialNetWorth == existing().initialNetWorth
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'birthDate', 'previousNetWorth', 'currentNetWorth',
+              'monthlyIncome', 'fixedExpenses', 'variableExpenses',
+              'riskProfile', 'updatedAt'
+            ])
+          ) || (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'birthDate', 'initialNetWorth', 'previousNetWorth',
+              'currentNetWorth', 'monthlyIncome', 'fixedExpenses', 'variableExpenses',
+              'riskProfile', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    // Authorized Admins Collection
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() && isValidId(adminId) && isAdmin();
+      allow list: if isVerifiedUser() && isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(adminId)
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isVerifiedUser()
+        && isValidId(adminId)
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'note', 'updatedAt'])
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(adminId) && isAdmin();
+    }
+  }
+}
